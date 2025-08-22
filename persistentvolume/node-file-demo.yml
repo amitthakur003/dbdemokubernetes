@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-file-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-file-app
+  template:
+    metadata:
+      labels:
+        app: node-file-app
+    spec:
+      containers:
+      - name: node-file-app
+        image: philippaul/node-file-demo:01
+
+
+        #changes needed in this new image to persist data locally exept the name changes and replicas change (real change is this only)
+        volumeMounts:
+          - name: myvol
+            mountPath: /app/emails.txt
+      volumes:
+        - name: myvol
+          hostPath:
+            path: /mydata/emails.txt
+            type: FileOrCreate
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-node-file-app
+spec:
+  selector:
+    app: node-file-app
+  ports:
+  - name: http
+    port: 8082
+    targetPort: 3000
+    protocol: TCP
+  type: LoadBalancer

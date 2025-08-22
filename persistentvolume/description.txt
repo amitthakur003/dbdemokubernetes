@@ -1,0 +1,5 @@
+In this folder I will resume the persistent volume knowledge which I have learnt from db-demo.app
+
+in this folder I will not create any app instead I will use the image => docker pull philippaul/node-file-demo:01
+
+I will only be writing the yml files here. To store the data in local machine.
